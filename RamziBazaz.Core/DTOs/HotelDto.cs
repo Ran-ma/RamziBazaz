@@ -11,6 +11,9 @@
         public decimal PriceFrom { get; set; }
         public double Rating { get; set; }
         public bool HalalFriendly { get; set; }
+        public decimal? Latitude { get; set; }
+        public decimal? Longitude { get; set; }
+        public string Address { get; set; } = null!;
         public string? ImageUrl { get; set; }
     }
 

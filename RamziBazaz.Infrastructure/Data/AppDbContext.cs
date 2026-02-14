@@ -17,6 +17,37 @@ namespace RamziBazaz.Infrastructure.Data
         public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
         public DbSet<ContentPage> ContentPages => Set<ContentPage>();
         public DbSet<ContentBlock> ContentBlocks => Set<ContentBlock>();
+        public DbSet<CustomsDutyRule> CustomsDutyRules => Set<CustomsDutyRule>();
+        public DbSet<TradeDictionaryCategory> TradeDictionaryCategories => Set<TradeDictionaryCategory>();
+        public DbSet<TradeDictionaryTerm> TradeDictionaryTerms => Set<TradeDictionaryTerm>();
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // =============================
+            // Trade Dictionary relationships
+            // =============================
+            modelBuilder.Entity<TradeDictionaryTerm>()
+                .HasOne(x => x.Category)
+                .WithMany()
+                .HasForeignKey(x => x.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // =============================
+            // Optional: Indexes for search performance
+            // =============================
+            modelBuilder.Entity<TradeDictionaryTerm>()
+                .HasIndex(x => x.TermEn);
+
+            modelBuilder.Entity<TradeDictionaryTerm>()
+                .HasIndex(x => x.TermAr);
+
+            modelBuilder.Entity<TradeDictionaryTerm>()
+                .HasIndex(x => x.TermZh);
+        }
+
     }
 
 }

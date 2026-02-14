@@ -14,7 +14,9 @@ namespace RamziBazaz.Core.Entities
 
         public bool HalalFriendly { get; set; }
         public string? ImageUrl { get; set; }
-
+        public decimal? Latitude { get; set; }
+        public decimal? Longitude { get; set; }
+        public string Address { get; set; } = null!;
         // Navigation
         public City City { get; set; } = null!;
         public ICollection<Review> Reviews { get; set; } = new List<Review>();

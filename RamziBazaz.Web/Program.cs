@@ -45,6 +45,8 @@ builder.Services.AddScoped<EntityImageApiService>();
 builder.Services.AddScoped<BlogApiService>();
 builder.Services.AddScoped<ContentPageApiService>();
 builder.Services.AddScoped<ContentBlockApiService>();
+builder.Services.AddScoped<ToolsApiService>();
+builder.Services.AddScoped<TradeDictionaryApiService>();
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 

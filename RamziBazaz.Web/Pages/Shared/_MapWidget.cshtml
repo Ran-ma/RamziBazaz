@@ -1,0 +1,34 @@
+﻿@model (double? lat, double? lng, string provider, string googleKey, string baiduAk)
+
+@if (Model.lat == null || Model.lng == null)
+{
+    <div class="text-muted">No location available.</div>
+    return;
+}
+
+<div id="map" style="height:360px" class="rounded border"></div>
+
+@if (Model.provider == "baidu")
+{
+    <script src="https://api.map.baidu.com/api?v=3.0&ak=@Model.baiduAk"></script>
+    <script>
+        (function(){
+          const map = new BMap.Map("map");
+          const point = new BMap.Point(@Model.lng, @Model.lat);
+          map.centerAndZoom(point, 15);
+          map.enableScrollWheelZoom(true);
+          map.addOverlay(new BMap.Marker(point));
+        })();
+    </script>
+}
+else
+{
+    <script async src="https://maps.googleapis.com/maps/api/js?key=@Model.googleKey&callback=initMap"></script>
+    <script>
+        function initMap(){
+          const pos = { lat: @Model.lat, lng: @Model.lng };
+          const map = new google.maps.Map(document.getElementById("map"), { zoom: 15, center: pos });
+          new google.maps.Marker({ position: pos, map: map });
+        }
+    </script>
+}
