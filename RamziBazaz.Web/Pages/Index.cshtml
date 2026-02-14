@@ -1,0 +1,146 @@
+﻿@page
+@model RamziBazaz.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = @Localizer["Home"];
+}
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<h1>@Localizer["WelcomeTitle"]</h1>
+<p>@Localizer["WelcomeSubtitle"]</p>
+
+
+
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold">@Localizer["Your Complete Guide to Trading with China"]</h1>
+                <p class="lead text-muted">
+                    @Localizer["From visa to shipping — everything you need (Arabic-first)."]
+                </p>
+
+                <form method="get" action="/Search" class="d-flex gap-2 mt-4">
+                    <input class="form-control form-control-lg" type="text" name="q" placeholder="Search cities, markets, products..." />
+                    <button class="btn btn-primary btn-lg" type="submit">@Localizer["Search"]</button>
+                </form>
+
+                <div class="mt-4 d-flex gap-2">
+                    <a class="btn btn-success btn-lg" href="/Cities/guangzhou">@Localizer["Explore Guangzhou"]</a>
+                    <a class="btn btn-outline-secondary btn-lg" href="/Services/TripPlanning">@Localizer["Start Planning"]</a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Pilot City</h5>
+                        <p class="mb-0 text-muted">@Localizer["Start with Guangzhou and expand later (Yiwu, Shenzhen, Shanghai...)."]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">@Localizer["Quick Access"]</h2>
+
+    <div class="row g-3">
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/Visa">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">🛂</div>
+                        <div class="fw-semibold">@Localizer["Visa Guide"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/Markets">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">🛍️</div>
+                        <div class="fw-semibold">@Localizer["Wholesale Markets"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/Hotels">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">🛏️</div>
+                        <div class="fw-semibold">@Localizer["Hotels"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/Shipping">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">🚢</div>
+                        <div class="fw-semibold">@Localizer["Shipping"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/Halal">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">🥙</div>
+                        <div class="fw-semibold">@Localizer["Halal Food"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <a class="text-decoration-none" href="/Cities/guangzhou/CantonFair">
+                <div class="card h-100 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2">📅</div>
+                        <div class="fw-semibold">@Localizer["Canton Fair"]</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white border-top">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold mb-0">@Localizer["Latest Updates"]</h3>
+        <a class="btn btn-sm btn-outline-secondary" href="/Blog">@Localizer["View All"]</a>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var p in Model.Latest)
+            {
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a class="text-decoration-none text-dark" href="/Blog/@p.Slug">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@(string.IsNullOrWhiteSpace(p.ThumbImageUrl) ? "/img/placeholder.jpg" : p.ThumbImageUrl)"
+                                 class="card-img-top" style="height:160px;object-fit:cover;" />
+                            <div class="card-body">
+                                <div class="small text-muted mb-1">
+                                    <span class="badge bg-secondary me-2">@p.Category</span>
+                                    @(p.PublishedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "")
+                                </div>
+                                <div class="fw-bold">@p.DisplayTitle</div>
+                                <div class="text-muted small mt-2">@p.DisplayExcerpt</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

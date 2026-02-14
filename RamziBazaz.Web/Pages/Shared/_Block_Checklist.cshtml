@@ -1,0 +1,24 @@
+﻿@using System.Text.Json
+@model RamziBazaz.Core.DTOs.ContentBlockDto
+
+@{
+    using var doc = JsonDocument.Parse(Model.DisplayJson ?? "{}");
+    var root = doc.RootElement;
+
+    var items = new List<string>();
+    if (root.TryGetProperty("items", out var arr) && arr.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var it in arr.EnumerateArray())
+            items.Add(it.GetString() ?? "");
+    }
+}
+
+<ul class="list-group">
+    @foreach (var item in items.Where(x => !string.IsNullOrWhiteSpace(x)))
+    {
+        <li class="list-group-item d-flex gap-2">
+            <span class="text-success">✔</span>
+            <span>@item</span>
+        </li>
+    }
+</ul>

@@ -1,0 +1,65 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Cities.IndexModel
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Cities</h2>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="/Admin">Back</a>
+            <a class="btn btn-primary" href="/Admin/Cities/Create">+ Add City</a>
+        </div>
+    </div>
+
+    <form method="get" class="card card-body shadow-sm mb-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label">Search</label>
+                <input class="form-control" name="Search" value="@Model.Search" placeholder="Name or slug..." />
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-primary w-100" type="submit">Search</button>
+            </div>
+            <div class="col-md-3">
+                <a class="btn btn-outline-secondary w-100" href="/Admin/Cities">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Cities.Count == 0)
+    {
+        <div class="alert alert-warning">No cities found.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Slug</th>
+                        <th style="width:220px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Cities)
+                    {
+                        <tr>
+                            <td>@c.NameEn</td>
+                            <td>@c.Slug</td>
+                            <td class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href="/Admin/Cities/Edit/@c.Id">Edit</a>
+
+                                <form method="post" asp-page-handler="Delete" class="d-inline"
+                                      onsubmit="return confirm('Soft delete this city?');">
+                                    <input type="hidden" name="id" value="@c.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

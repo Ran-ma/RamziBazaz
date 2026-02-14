@@ -1,0 +1,96 @@
+﻿@page "/Cities/{slug}/Markets"
+@model RamziBazaz.Web.Pages.Cities.CityDetails.Markets.MarketsListModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = @Localizer["Markets"];
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">@Model.City?.NameEn Markets</h2>
+        <a class="btn btn-outline-secondary" href="/Cities/@Model.City?.Slug">@Localizer["Back to City"]</a>
+    </div>
+
+    <!-- ✅ Filters (querystring) -->
+    <form method="get" class="card card-body shadow-sm mb-4">
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-6">
+                <label class="form-label">@Localizer["Search"]</label>
+                <input type="text"
+                       class="form-control"
+                       name="Search"
+                       value="@Model.Search"
+                       placeholder="Search by name, address, metro..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">@Localizer["Category"]</label>
+                <select class="form-select" name="Category">
+                    <option value="">All Categories</option>
+                    @foreach (var c in Model.CategoryOptions)
+                    {
+                        <option value="@c" selected="@(string.Equals(Model.Category, c, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">
+                            @c
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">@Localizer["Apply"]</button>
+                <a class="btn btn-outline-secondary w-100"
+                   href="/Cities/@Model.City?.Slug/Markets">
+                    Reset
+                </a>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrWhiteSpace(Model.Category))
+        {
+            <div class="mt-3 text-muted small">
+                @Localizer["Showing"] <strong>@Model.Markets.Count</strong> result(s)
+            </div>
+        }
+    </form>
+
+    @if (Model.Markets.Count == 0)
+    {
+        <div class="alert alert-warning">
+            @Localizer["No markets found. Try changing filters."]
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var market in Model.Markets)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <img src="@market.ImageUrl" class="card-img-top" />
+
+                            <h5 class="card-title">@market.Name</h5>
+
+                            @if (!string.IsNullOrWhiteSpace(market.Category))
+                            {
+                                <span class="badge bg-secondary">@market.Category</span>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(market.Address))
+                            {
+                                <p class="text-muted mt-2 mb-0">@market.Address</p>
+                            }
+
+                            <a class="btn btn-sm btn-outline-primary mt-3"
+                               href="/Cities/@Model.City!.Slug/Markets/@market.Id">
+                                @Localizer["Details"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

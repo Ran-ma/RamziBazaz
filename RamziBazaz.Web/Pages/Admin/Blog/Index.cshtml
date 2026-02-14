@@ -1,0 +1,72 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Blog.IndexModel
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Admin Blog</h2>
+        <a class="btn btn-primary" href="/Admin/Blog/Create">+ New Post</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <select class="form-select" asp-for="Category">
+                <option value="">All Categories</option>
+                <option value="TradeNews">Trade News</option>
+                <option value="PolicyUpdates">Policy Updates</option>
+                <option value="TraderTips">Trader Tips</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <input class="form-control" asp-for="Q" placeholder="Search title / excerpt..." />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-outline-secondary w-100" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title (EN)</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Published</th>
+                        <th style="width:220px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Posts)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@p.TitleEn</td>
+                            <td><span class="badge bg-secondary">@p.Category</span></td>
+                            <td>
+                                @if (p.IsPublished)
+                                {
+                                    <span class="badge bg-success">Published</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Draft</span>
+                                }
+                            </td>
+                            <td class="text-muted">@p.PublishedAt?.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="/Admin/Blog/Edit/@p.Id">Edit</a>
+                                <a class="btn btn-sm btn-outline-secondary" target="_blank" href="/Blog/@p.Slug">View</a>
+
+                                <form method="post" asp-page-handler="Delete" class="d-inline"
+                                      onsubmit="return confirm('Delete this post?');">
+                                    <input type="hidden" name="id" value="@p.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Blog.IndexModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-3">Blog</h2>
+
+    <form class="row g-2 mb-3" method="get">
+        <div class="col-md-3">
+            <select class="form-select" name="Category">
+                <option value="">@Localizer["All Categories"]</option>
+                <option value="TradeNews" selected="@(Model.Category == "TradeNews")">@Localizer["Trade News"]</option>
+                <option value="PolicyUpdates" selected="@(Model.Category == "PolicyUpdates")">@Localizer["Policy Updates"]</option>
+                <option value="TraderTips" selected="@(Model.Category == "TraderTips")">@Localizer["Trader Tips"]</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <input class="form-control" name="Q" value="@Model.Q" placeholder="Search..." />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" type="submit">@Localizer["Search"]</button>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        @foreach (var p in Model.Posts)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <a class="text-decoration-none text-dark" href="/Blog/@p.Slug">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@(string.IsNullOrWhiteSpace(p.ThumbImageUrl) ? "/img/placeholder.jpg" : p.ThumbImageUrl)"
+                             class="card-img-top" style="height:180px;object-fit:cover;" />
+                        <div class="card-body">
+                            <div class="small text-muted mb-1">
+                                <span class="badge bg-secondary me-2">@p.Category</span>
+                                @(p.PublishedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "")
+                            </div>
+                            <div class="fw-bold">@p.DisplayTitle</div>
+                            <div class="text-muted small mt-2">@p.DisplayExcerpt</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>

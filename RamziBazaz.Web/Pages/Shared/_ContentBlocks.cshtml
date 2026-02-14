@@ -1,0 +1,36 @@
+﻿@using System.Text.Json
+@using RamziBazaz.Core.Enums
+@model List<RamziBazaz.Core.DTOs.ContentBlockDto>
+
+@foreach (var b in Model.Where(x => x.IsEnabled).OrderBy(x => x.SortOrder))
+{
+    <div class="mb-3">
+        @if (!string.IsNullOrWhiteSpace(b.DisplayTitle))
+        {
+            <h5 class="fw-bold mb-2">@b.DisplayTitle</h5>
+        }
+
+        @switch (b.BlockType)
+        {
+            case ContentBlockType.Alert:
+                @await Html.PartialAsync("_Block_Alert", b)
+                break;
+
+            case ContentBlockType.Checklist:
+                @await Html.PartialAsync("_Block_Checklist", b)
+                break;
+
+            case ContentBlockType.Table:
+                @await Html.PartialAsync("_Block_Table", b)
+                break;
+
+            case ContentBlockType.Steps:
+                @await Html.PartialAsync("_Block_Steps", b)
+                break;
+
+            default:
+                <div class="text-muted">Unknown block type</div>
+                break;
+        }
+    </div>
+}

@@ -1,0 +1,19 @@
+﻿using RamziBazaz.Core.Entities;
+
+namespace RamziBazaz.Core.DTOs
+{
+    public class ApiResponse<T>
+    {
+        public bool Success { get; set; }
+        public string? Message { get; set; }
+        public T? Data { get; set; }
+        public string? ErrorCode { get; set; }
+        public object? Errors { get; set; }
+
+        public static ApiResponse<T> Ok(T data, string? message = null)
+            => new ApiResponse<T> { Success = true, Data = data, Message = message };
+
+        public static ApiResponse<T> Fail(string message, string? errorCode = null, object? errors = null)
+            => new ApiResponse<T> { Success = false, Message = message, ErrorCode = errorCode, Errors = errors };
+    }
+}

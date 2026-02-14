@@ -1,0 +1,74 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Hotels.CreateModel
+
+<div class="container py-4" style="max-width:900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Create Hotel</h2>
+        <a class="btn btn-outline-secondary" href="/Admin/Hotels">Back</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                <select class="form-select" asp-for="Hotel.CityId">
+                    <option value="">Select city...</option>
+                    @foreach (var c in Model.Cities)
+                    {
+                        <option value="@c.Id">@c.NameEn</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Hotel Name</label>
+                <input class="form-control" asp-for="Hotel.Name" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Area</label>
+                <input class="form-control" asp-for="Hotel.Area" placeholder="Tianhe / Baiyun..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Price From (CNY)</label>
+                <input class="form-control" type="number" step="0.01" asp-for="Hotel.PriceFrom" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Rating (1-5)</label>
+                <input class="form-control" type="number" asp-for="Hotel.Rating" />
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" asp-for="Hotel.HalalFriendly" />
+                    <label class="form-check-label">Halal-friendly</label>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Hotel Image</label>
+                <input type="file" class="form-control" asp-for="ImageFile" />
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Hotel.ImageUrl))
+            {
+                <img src="@Model.Hotel.ImageUrl" class="img-fluid mt-2" style="max-height:200px;" />
+            }
+
+
+            <div class="text-danger">
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+            </div>
+
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </div>
+    </form>
+</div>

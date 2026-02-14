@@ -1,0 +1,121 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Reviews.IndexModel
+@using RamziBazaz.Core.Enums
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Review Moderation</h2>
+        <a class="btn btn-outline-secondary" href="/Admin">Back</a>
+    </div>
+
+    <form method="get" class="card card-body shadow-sm mb-3">
+        <div class="row g-2 align-items-end">
+
+            <div class="col-md-3">
+                <label class="form-label">Entity Type</label>
+                <select class="form-select" name="EntityType">
+                    <option value="">All</option>
+                    <option value="Market" selected="@(Model.EntityType == ReviewEntityType.Market ? "selected" : null)">Market</option>
+                    <option value="Hotel" selected="@(Model.EntityType == ReviewEntityType.Hotel ? "selected" : null)">Hotel</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Rating</label>
+                <select class="form-select" name="Rating">
+                    <option value="">All</option>
+                    @for (int r = 5; r >= 1; r--)
+                    {
+                        <option value="@r" selected="@(Model.Rating == r ? "selected" : null)">@r</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Search in Comment</label>
+                <input class="form-control" name="Search" value="@Model.Search" placeholder="Bad / good / clean..." />
+            </div>
+
+            <div class="col-md-3">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" name="HiddenOnly" value="true" @(Model.HiddenOnly == true ? "checked" : null) />
+                    <label class="form-check-label">Hidden only</label>
+                </div>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Apply</button>
+                <a class="btn btn-outline-secondary" href="/Admin/Reviews">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Reviews.Count == 0)
+    {
+        <div class="alert alert-warning">No reviews found.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th style="width:260px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Reviews)
+                    {
+                        <tr>
+                            <td class="text-muted small">@r.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td>@r.EntityType</td>
+                            <td>⭐ @r.Rating</td>
+                            <td style="max-width:420px;">
+                                <div class="text-truncate" style="max-width:420px;">
+                                    @r.Comment
+                                </div>
+                            </td>
+                            <td>
+                                @if (r.IsHidden)
+                                {
+                                    <span class="badge bg-warning text-dark">Hidden</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Visible</span>
+                                }
+                            </td>
+                            <td class="d-flex gap-2">
+                                @if (r.IsHidden)
+                                {
+                                    <form method="post" asp-page-handler="Unhide" class="d-inline">
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <button class="btn btn-sm btn-outline-success" type="submit">Unhide</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form method="post" asp-page-handler="Hide" class="d-inline">
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <button class="btn btn-sm btn-outline-warning" type="submit">Hide</button>
+                                    </form>
+                                }
+
+                                <form method="post" asp-page-handler="Delete" class="d-inline"
+                                      onsubmit="return confirm('Soft delete this review?');">
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,89 @@
+﻿@page "/Cities/{slug}/Hotels"
+@model RamziBazaz.Web.Pages.Cities.CityDetails.Hotels.HotelsListModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = @Localizer["Hotels"];
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">@Model.City?.NameEn Hotels</h2>
+        <a class="btn btn-outline-secondary" href="/Cities/@Model.City?.Slug">@Localizer["Back to City"]</a>
+    </div>
+
+    <!-- Filters -->
+    <form method="get" class="card card-body shadow-sm mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">@Localizer["Search"]</label>
+                <input type="text" name="Search" value="@Model.Search" class="form-control" placeholder="Hotel name or area..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">@Localizer["Area"]</label>
+                <input type="text" name="Area" value="@Model.Area" class="form-control" placeholder="Haizhu, Yuexiu, Tianhe..." />
+            </div>
+
+            <div class="col-md-3">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" name="HalalOnly" value="true" @(Model.HalalOnly == true ? "checked" : "") />
+                    <label class="form-check-label">Halal-friendly only</label>
+                </div>
+            </div>
+
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">@Localizer["Go"]</button>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Hotels.Count == 0)
+    {
+        <div class="alert alert-warning">
+            @Localizer["No hotels found for this city with the selected filters."]
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var hotel in Model.Hotels)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <img src="@hotel.ImageUrl" class="card-img-top" />
+
+                            <h5 class="card-title">@hotel.Name</h5>
+
+                            <div class="d-flex gap-2 flex-wrap mb-2">
+                                <span class="badge bg-secondary">@hotel.Area</span>
+
+                                @if (hotel.HalalFriendly)
+                                {
+                                    <span class="badge bg-success">@Localizer["Halal"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark">@Localizer["Not Halal"]</span>
+                                }
+
+                                <span class="badge bg-primary">⭐ @hotel.Rating</span>
+                            </div>
+
+                            <p class="mb-1 text-muted">
+                                From: <strong>@hotel.PriceFrom</strong>@Localizer[" CNY / night"]
+                            </p>
+
+                            <a class="btn btn-sm btn-outline-primary mt-3"
+                               href="/Cities/@Model.City!.Slug/Hotels/@hotel.Id">
+                                @Localizer["Details"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

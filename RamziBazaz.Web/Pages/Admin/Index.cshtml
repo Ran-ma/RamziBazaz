@@ -1,0 +1,15 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.IndexModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4">
+    <h2 class="fw-bold">Admin Dashboard</h2>
+
+    <div class="list-group mt-3" style="max-width:420px;">
+        <a class="list-group-item list-group-item-action" href="/Admin/Cities">@Localizer["Manage Cities"]</a>
+        <a class="list-group-item list-group-item-action" href="/Admin/Markets">@Localizer["Manage Markets"]</a>
+        <a class="list-group-item list-group-item-action" href="/Admin/Hotels">@Localizer["Manage Hotels"]</a>
+        <a class="list-group-item list-group-item-action" href="/Admin/Reviews">@Localizer["Moderate Reviews"]</a>
+        <a class="list-group-item list-group-item-action" href="/Admin/Blog">@Localizer["Manage Blog Posts"]</a>
+    </div>
+</div>

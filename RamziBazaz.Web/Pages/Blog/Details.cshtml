@@ -1,0 +1,22 @@
+﻿@page "/Blog/{slug}"
+@model RamziBazaz.Web.Pages.Blog.DetailsModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4" style="max-width:900px;">
+    <a class="btn btn-sm btn-outline-secondary mb-3" href="/Blog">@Localizer["Back"]</a>
+
+    <h1 class="fw-bold">@Model.Post?.DisplayTitle</h1>
+    <div class="text-muted mb-3">
+        <span class="badge bg-secondary me-2">@Model.Post?.Category</span>
+        @(Model.Post?.PublishedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "")
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Post?.ThumbImageUrl))
+    {
+        <img class="img-fluid rounded mb-3" src="@Model.Post!.ThumbImageUrl" />
+    }
+
+    <div class="lead">@Model.Post?.DisplayExcerpt</div>
+    <hr />
+    <div>@Html.Raw(Model.Post?.DisplayContent)</div>
+</div>

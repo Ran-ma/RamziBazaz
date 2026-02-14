@@ -1,0 +1,16 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Cities.CitiesListModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-3">@Localizer["Cities"]</h2>
+
+    <ul class="list-group">
+        @foreach (var city in Model.Cities)
+        {
+            <li class="list-group-item">
+                <a class="text-decoration-none" href="/Cities/@city.Slug">@city.NameEn</a>
+            </li>
+        }
+    </ul>
+</div>

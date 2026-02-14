@@ -1,0 +1,14 @@
+﻿@page "/Cities/{slug}"
+@model RamziBazaz.Web.Pages.Cities.CityDetails.CityOverviewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<h1>@Model.City?.NameEn</h1>
+
+<p>@Model.City?.Description</p>
+
+<hr />
+
+<a href="/Cities/@Model.City!.Slug/Markets">@Localizer["Markets"]</a> |
+<a href="/Cities/@Model.City!.Slug/Hotels">@Localizer["Hotels"]</a> |
+<a href="/Cities/@Model.City!.Slug/Visa">@Localizer["Visa"]</a> |
+<a href="/Cities/@Model.City!.Slug/Shipping">@Localizer["Shipping"]</a>

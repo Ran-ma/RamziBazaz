@@ -1,0 +1,134 @@
+﻿@page "/Cities/{slug}/Markets/{id:guid}"
+@* @page "{id:guid}" *@
+@model RamziBazaz.Web.Pages.Cities.CityDetails.Markets.MarketDetailsModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4">
+    <a class="btn btn-outline-secondary mb-3"
+       href="/Cities/@Model.City!.Slug/Markets">@Localizer["← Back to Markets"]</a>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            @if (Model.Images != null && Model.Images.Data != null)
+            {
+                var ordered = Model.Images.Data
+                .OrderByDescending(x => x.IsCover)
+                .ThenBy(x => x.SortOrder)
+                .ToList();
+
+                <div id="hotelCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        @for (int i = 0; i < ordered.Count; i++)
+                        {
+                            var img = ordered[i];
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <img src="@img.ImageUrl" class="d-block w-100"
+                                     style="height:360px; object-fit:cover;" />
+                            </div>
+                        }
+                    </div>
+
+                    @if (ordered.Count > 1)
+                    {
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#hotelCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#hotelCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border">
+                    @Localizer["No images yet."]
+                </div>
+            }
+
+
+            <h2 class="fw-bold">@Model.Market?.Name</h2>
+            <p class="text-muted mb-0">@Model.Market?.Address</p>
+        </div>
+    </div>
+
+    <!-- Reviews list -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="fw-bold mb-3">Reviews (@Model.Reviews.Count)</h4>
+
+            @if (Model.Reviews.Count == 0)
+            {
+                <div class="text-muted">@Localizer["No reviews yet."]</div>
+            }
+            else
+            {
+                <div class="list-group">
+                    @foreach (var r in Model.Reviews.OrderByDescending(x => x.CreatedAt))
+                    {
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between">
+                                <div><strong>⭐ @r.Rating</strong></div>
+                                <small class="text-muted">@r.CreatedAt.ToString("yyyy-MM-dd")</small>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(r.Comment))
+                            {
+                                <div class="mt-2">@r.Comment</div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Add review form -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="fw-bold mb-3">@Localizer["Add Review"]</h4>
+
+            @if (!ViewContext.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">@Localizer["Please fix the errors and try again."]</div>
+            }
+
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">@Localizer["User"]</label>
+                        <select class="form-select" asp-for="SelectedUserId">
+                            <option value="">Select user...</option>
+                            @foreach (var u in Model.Users)
+                            {
+                                <option value="@u.Id">@u.FullName (@u.Email)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">@Localizer["Rating"]</label>
+                        <select class="form-select" asp-for="Rating">
+                            <option value="5">5</option>
+                            <option value="4">4</option>
+                            <option value="3">3</option>
+                            <option value="2">2</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">@Localizer["Comment"]</label>
+                        <input class="form-control" asp-for="Comment" placeholder="Write a short comment..." />
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-primary" type="submit">@Localizer["Submit Review"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

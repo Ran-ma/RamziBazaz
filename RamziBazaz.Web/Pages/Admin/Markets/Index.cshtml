@@ -1,0 +1,99 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Markets.IndexModel
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Markets</h2>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="/Admin">Back</a>
+            <a class="btn btn-primary" href="/Admin/Markets/Create">+ Add Market</a>
+        </div>
+    </div>
+
+    <form method="get" class="card card-body shadow-sm mb-3">
+        <div class="row g-2 align-items-end">
+
+            <div class="col-md-4">
+                <label class="form-label">City</label>
+                <select class="form-select" name="CityId">
+                    <option value="">All Cities</option>
+                    @foreach (var c in Model.Cities)
+                    {
+                        <option value="@c.Id" selected="@(Model.CityId == c.Id ? "selected" : null)">
+                            @c.NameEn
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Search</label>
+                <input class="form-control" name="Search" value="@Model.Search" placeholder="Name, address, metro..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="Category">
+                    <option value="">All Categories</option>
+                    @foreach (var c in Model.CategoryOptions)
+                    {
+                        <option value="@c" selected="@(string.Equals(Model.Category, c, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">
+                            @c
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Apply</button>
+                <a class="btn btn-outline-secondary" href="/Admin/Markets">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Markets.Count == 0)
+    {
+        <div class="alert alert-warning">No markets found.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>CityId</th>
+                        <th style="width:240px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model.Markets)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(m.ImageUrl))
+                                {
+                                    <img src="@m.ImageUrl" style="height:60px;" />
+                                }
+                            </td>
+                            <td>@m.Name</td>
+                            <td>@m.Category</td>
+                            <td class="text-muted small">@m.CityId</td>
+                            <td class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-primary" href="/Admin/Markets/Edit/@m.Id">Edit</a>
+
+                                <form method="post" asp-page-handler="Delete" class="d-inline"
+                                      onsubmit="return confirm('Soft delete this market?');">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

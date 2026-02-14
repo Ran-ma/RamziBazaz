@@ -1,0 +1,48 @@
+﻿@page "{id:guid}"
+@model RamziBazaz.Web.Pages.Admin.Cities.EditModel
+
+<div class="container py-4" style="max-width:760px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Edit City</h2>
+        <a class="btn btn-outline-secondary" href="/Admin/Cities">Back</a>
+    </div>
+
+    <form method="post" class="card card-body shadow-sm">
+        @* <input type="hidden" asp-for="City.Id" /> *@
+
+        <div class="mb-3">
+            <label class="form-label">Name (English)</label>
+            <input class="form-control" asp-for="City.NameEn" />
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Name (Arabic)</label>
+            <input class="form-control" asp-for="City.NameAr" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Name (Kurdish)</label>
+            <input class="form-control" asp-for="City.NameKu" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input class="form-control" asp-for="City.Slug" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" asp-for="City.Description" rows="4"></textarea>
+        </div>
+
+        <div class="text-danger mb-2">
+            @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@err.ErrorMessage</div>
+            }
+        </div>
+
+        <button class="btn btn-primary" type="submit">Update</button>
+    </form>
+</div>

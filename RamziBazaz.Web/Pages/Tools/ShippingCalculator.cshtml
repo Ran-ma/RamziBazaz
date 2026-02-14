@@ -1,0 +1,123 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Tools.ShippingCalculatorModel
+
+@{
+    ViewData["Title"] = "Shipping Calculator";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Shipping Calculator</h2>
+        <a class="btn btn-outline-secondary" href="/">Home</a>
+    </div>
+
+    <form method="get" class="card shadow-sm">
+        <div class="card-body">
+            <div class="row g-3">
+
+                <!-- Method -->
+                <div class="col-md-4">
+                    <label class="form-label">Shipping Method</label>
+                    <select class="form-select" name="Method">
+                        <option value="Air" selected="@(Model.Method == ShippingCalculatorModel.ShippingMethod.Air ? "selected" : null)">Air</option>
+                        <option value="Sea" selected="@(Model.Method == ShippingCalculatorModel.ShippingMethod.Sea ? "selected" : null)">Sea</option>
+                        <option value="Express" selected="@(Model.Method == ShippingCalculatorModel.ShippingMethod.Express ? "selected" : null)">Express</option>
+                    </select>
+                    <div class="form-text">
+                        Air/Express uses chargeable weight (actual vs dimensional). Sea uses CBM.
+                    </div>
+                </div>
+
+                <!-- Rates -->
+                <div class="col-md-4">
+                    <label class="form-label">Rate per KG (Air/Express)</label>
+                    <input class="form-control" type="number" step="0.01" name="RatePerKg" value="@Model.RatePerKg" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Rate per CBM (Sea)</label>
+                    <input class="form-control" type="number" step="0.01" name="RatePerCbm" value="@Model.RatePerCbm" />
+                </div>
+
+                <hr class="my-3" />
+
+                <!-- Air/Express inputs -->
+                <div class="col-md-3">
+                    <label class="form-label">Actual Weight (KG)</label>
+                    <input class="form-control" type="number" step="0.01" name="WeightKg" value="@Model.WeightKg" placeholder="e.g. 25" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Length (cm)</label>
+                    <input class="form-control" type="number" step="0.01" name="LengthCm" value="@Model.LengthCm" placeholder="e.g. 60" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Width (cm)</label>
+                    <input class="form-control" type="number" step="0.01" name="WidthCm" value="@Model.WidthCm" placeholder="e.g. 40" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Height (cm)</label>
+                    <input class="form-control" type="number" step="0.01" name="HeightCm" value="@Model.HeightCm" placeholder="e.g. 35" />
+                </div>
+
+                <!-- Sea input -->
+                <div class="col-md-4">
+                    <label class="form-label">Volume (CBM) - for Sea</label>
+                    <input class="form-control" type="number" step="0.001" name="VolumeCbm" value="@Model.VolumeCbm" placeholder="e.g. 1.5" />
+                    <div class="form-text">CBM = cubic meter. You can calculate volume later.</div>
+                </div>
+
+                <!-- Extras -->
+                <div class="col-md-4">
+                    <label class="form-label">Extra Fees</label>
+                    <input class="form-control" type="number" step="0.01" name="ExtraFees" value="@Model.ExtraFees" placeholder="e.g. 50" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Insurance (%)</label>
+                    <input class="form-control" type="number" step="0.01" name="InsurancePercent" value="@Model.InsurancePercent" placeholder="e.g. 2" />
+                </div>
+
+                <div class="col-12 d-flex gap-2 mt-2">
+                    <button class="btn btn-primary" type="submit">Calculate</button>
+                    <a class="btn btn-outline-secondary" href="/Tools/ShippingCalculator">Reset</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Calculated)
+    {
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h4 class="fw-bold mb-3">Result</h4>
+
+                @if (Model.Method == ShippingCalculatorModel.ShippingMethod.Sea)
+                {
+                    <div class="row g-2">
+                        <div class="col-md-4"><strong>Volume (CBM):</strong> @Model.VolumeCbm</div>
+                        <div class="col-md-4"><strong>Base Cost:</strong> @Model.BaseCost</div>
+                        <div class="col-md-4"><strong>Total Cost:</strong> @Model.TotalCost</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row g-2">
+                        <div class="col-md-4"><strong>Dim Weight (KG):</strong> @Model.DimWeightKg</div>
+                        <div class="col-md-4"><strong>Chargeable Weight (KG):</strong> @Model.ChargeableWeightKg</div>
+                        <div class="col-md-4"><strong>Base Cost:</strong> @Model.BaseCost</div>
+                        <div class="col-md-4"><strong>Insurance:</strong> @Model.InsuranceCost</div>
+                        <div class="col-md-4"><strong>Extra Fees:</strong> @Model.ExtraFees</div>
+                        <div class="col-md-4"><strong>Total Cost:</strong> @Model.TotalCost</div>
+                    </div>
+                }
+
+                <div class="text-muted small mt-3">
+                    Notes: Air divisor = 6000, Express divisor = 5000 (common industry defaults). You can change later.
+                </div>
+            </div>
+        </div>
+    }
+</div>

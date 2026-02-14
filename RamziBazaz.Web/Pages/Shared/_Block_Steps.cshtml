@@ -1,0 +1,34 @@
+﻿@using System.Text.Json
+@model RamziBazaz.Core.DTOs.ContentBlockDto
+
+@{
+    using var doc = JsonDocument.Parse(Model.DisplayJson ?? "{}");
+    var root = doc.RootElement;
+
+    var steps = new List<(string title, string text)>();
+
+    if (root.TryGetProperty("steps", out var arr) && arr.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var s in arr.EnumerateArray())
+        {
+            var title = s.TryGetProperty("title", out var t) ? t.GetString() ?? "" : "";
+            var text = s.TryGetProperty("text", out var x) ? x.GetString() ?? "" : "";
+            steps.Add((title, text));
+        }
+    }
+}
+
+<div class="list-group">
+    @for (int i = 0; i < steps.Count; i++)
+    {
+        <div class="list-group-item">
+            <div class="d-flex gap-2 align-items-start">
+                <span class="badge bg-primary rounded-pill">@((i + 1))</span>
+                <div>
+                    <div class="fw-semibold">@steps[i].title</div>
+                    <div class="text-muted">@steps[i].text</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,24 @@
+﻿@page "/Cities/{slug}/Visa"
+@model RamziBazaz.Web.Pages.Cities.CityDetails.VisaModel
+@await Html.PartialAsync("_ContentBlocks", Model.Blocks)
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+<div class="container py-4" style="max-width:1000px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">@Model.Page?.DisplayTitle</h2>
+        <a class="btn btn-outline-secondary" href="/Cities/@Model.City!.Slug">@Localizer["Back"]</a>
+    </div>
+
+    <div class="text-muted mb-3">
+        @Localizer["Guangzhou • Pre-Travel • Visa Guide"]
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @Html.Raw(Model.Page?.DisplayBody)
+        </div>
+    </div>
+
+    <!-- Optional: PDF-required UI blocks can be inside the HTML content
+         OR you can hardcode Bootstrap components here and keep content small. -->
+</div>

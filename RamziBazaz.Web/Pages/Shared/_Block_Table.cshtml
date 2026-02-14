@@ -1,0 +1,48 @@
+﻿@using System.Text.Json
+@model RamziBazaz.Core.DTOs.ContentBlockDto
+
+@{
+    using var doc = JsonDocument.Parse(Model.DisplayJson ?? "{}");
+    var root = doc.RootElement;
+
+    var headers = new List<string>();
+    if (root.TryGetProperty("headers", out var h) && h.ValueKind == JsonValueKind.Array)
+        headers = h.EnumerateArray().Select(x => x.GetString() ?? "").ToList();
+
+    var rows = new List<List<string>>();
+    if (root.TryGetProperty("rows", out var r) && r.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var row in r.EnumerateArray())
+        {
+            if (row.ValueKind != JsonValueKind.Array) continue;
+            rows.Add(row.EnumerateArray().Select(x => x.GetString() ?? "").ToList());
+        }
+    }
+}
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered mb-0">
+        @if (headers.Count > 0)
+        {
+            <thead class="table-light">
+                <tr>
+                    @foreach (var head in headers)
+                    {
+                        <th>@head</th>
+                    }
+                </tr>
+            </thead>
+        }
+        <tbody>
+            @foreach (var row in rows)
+            {
+                <tr>
+                    @foreach (var cell in row)
+                    {
+                        <td>@cell</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

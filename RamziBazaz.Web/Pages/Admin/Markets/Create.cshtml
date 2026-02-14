@@ -1,0 +1,86 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Admin.Markets.CreateModel
+
+<div class="container py-4" style="max-width:900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Create Market</h2>
+        <a class="btn btn-outline-secondary" href="/Admin/Markets">Back</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                <select class="form-select" asp-for="Market.CityId">
+                    <option value="">Select city...</option>
+                    @foreach (var c in Model.Cities)
+                    {
+                        <option value="@c.Id">@c.NameEn</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Market Name</label>
+                <input class="form-control" asp-for="Market.Name" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Category</label>
+                <input class="form-control" asp-for="Market.Category" placeholder="Glass / Electronics / Clothes..." />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Metro</label>
+                <input class="form-control" asp-for="Market.Metro" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                <input class="form-control" asp-for="Market.Address" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Longitude</label>
+                <input class="form-control" asp-for="Market.Longitude" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Longitude</label>
+                <input class="form-control" asp-for="Market.Longitude" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" asp-for="Market.Description" rows="4"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Market Image</label>
+                <input type="file" class="form-control" asp-for="ImageFile" />
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Market.ImageUrl))
+            {
+                <img src="@Model.Market.ImageUrl"
+                     class="img-fluid mt-2"
+                     style="max-height:200px;" />
+            }
+
+
+            <div class="text-danger">
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+            </div>
+
+
+
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </div>
+    </form>
+</div>

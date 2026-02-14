@@ -1,0 +1,49 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Account.LoginModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = @Localizer["Login"]; 
+}
+
+<div class="container py-4" style="max-width:520px;">
+    <h2 class="fw-bold mb-3">Login</h2>
+
+    <form method="post" class="card card-body shadow-sm">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="mb-3">
+            <label class="form-label">@Localizer["Email"]</label>
+            <input class="form-control" asp-for="Input.Email" />
+            <span class="text-danger" asp-validation-for="Input.Email"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">@Localizer["Password"]</label>
+            <input class="form-control" asp-for="Input.Password" />
+            <span class="text-danger" asp-validation-for="Input.Password"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" asp-for="Input.RememberMe" />
+            <label class="form-check-label">@Localizer["Remember me"]</label>
+        </div>
+
+        <div class="text-danger mb-2">
+            @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@err.ErrorMessage</div>
+            }
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">@Localizer["Login"]</button>
+
+        <div class="mt-3 text-center">
+            <a href="/Account/Register">@Localizer["Create new account"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="View All" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="Halal" xml:space="preserve">
+    <value>حلال</value>
+  </data>
+  <data name="No images yet." xml:space="preserve">
+    <value>لا توجد صور حتى الآن.</value>
+  </data>
+  <data name="← Back to Markets" xml:space="preserve">
+    <value>← گەڕانەوە بۆ بازاڕەکان</value>
+  </data>
+  <data name="Submit Review" xml:space="preserve">
+    <value>أرسل تقييمك</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>الأدوات</value>
+  </data>
+  <data name="Policy Updates" xml:space="preserve">
+    <value>تحديثات السياسة</value>
+  </data>
+  <data name="Trade News" xml:space="preserve">
+    <value>أخبار التجارة</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>أهلاً بكم في سوق الرمزي</value>
+  </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>دليل التجارة في الصين للأسواق والفنادق</value>
+  </data>
+  <data name="Welcome! You are logged in." xml:space="preserve">
+    <value>بەخێربێیت! تۆ چوویتە ژوورەوە.</value>
+  </data>
+  <data name="Wholesale Markets" xml:space="preserve">
+    <value>أسواق الجملة</value>
+  </data>
+  <data name="Your Complete Guide to Trading with China" xml:space="preserve">
+    <value>دليلك الشامل للتجارة مع الصين</value>
+  </data>
+  <data name="No reviews yet." xml:space="preserve">
+    <value>هێشتا هیچ پێداچوونەوەیەک نییە.</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>تصنيف</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>تعلیق</value>
+  </data>
+  <data name="Add Review" xml:space="preserve">
+    <value>أضف تقييمًا</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>مستخدم</value>
+  </data>
+  <data name="CNY per night" xml:space="preserve">
+    <value>ليلة رأس السنة الصينية</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="Hotels" xml:space="preserve">
+    <value>فنادق</value>
+  </data>
+  <data name="Halal Food" xml:space="preserve">
+    <value>طعام حلال</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Visa" xml:space="preserve">
+    <value>فیزا</value>
+  </data>
+  <data name="Trader Tips" xml:space="preserve">
+    <value>نصائح للمتداولين</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Visa Guide" xml:space="preserve">
+    <value>دليل التأشيرات</value>
+  </data>
+  <data name="Select user..." xml:space="preserve">
+    <value>اختر المستخدم...</value>
+  </data>
+  <data name="← Back to Hotels" xml:space="preserve">
+    <value>← العودة إلى الفنادق</value>
+  </data>
+  <data name="Halal-friendly" xml:space="preserve">
+    <value>مناسب للحلال</value>
+  </data>
+  <data name="Not Halal" xml:space="preserve">
+    <value>غير حلال</value>
+  </data>
+  <data name="Hotel Details" xml:space="preserve">
+    <value>تفاصيل الفندق</value>
+  </data>
+  <data name="Shipping" xml:space="preserve">
+    <value>شحن</value>
+  </data>
+  <data name="Markets" xml:space="preserve">
+    <value>الأسواق</value>
+  </data>
+  <data name="Later, when we add real login, we will remove “User dropdown” and use the logged-in user automatically." xml:space="preserve">
+    <value>لاحقًا، عندما نضيف تسجيل دخول حقيقي، سنقوم بإزالة "قائمة المستخدم المنسدلة" واستخدام المستخدم المسجل دخوله تلقائيًا.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Start with Guangzhou and expand later (Yiwu, Shenzhen, Shanghai...)." xml:space="preserve">
+    <value>ابدأ بمدينة قوانغتشو ثم توسع لاحقاً (ييوو، شنتشن، شنغهاي...).</value>
+  </data>
+  <data name="Quick Access" xml:space="preserve">
+    <value>الوصول السريع</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>بريد إلكتروني</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>صنف</value>
+  </data>
+  <data name="Explore Guangzhou" xml:space="preserve">
+    <value>استكشف مدينة قوانغتشو</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>يذهب</value>
+  </data>
+  <data name="Area" xml:space="preserve">
+    <value>منطقة</value>
+  </data>
+  <data name="From visa to shipping — everything you need (Arabic-first)." xml:space="preserve">
+    <value>من التأشيرة إلى الشحن - كل ما تحتاجه (باللغة العربية أولاً).</value>
+  </data>
+  <data name="No markets found. Try changing filters." xml:space="preserve">
+    <value>لم يتم العثور على أسواق. حاول تغيير الفلاتر.</value>
+  </data>
+  <data name="CNY / night" xml:space="preserve">
+    <value>منطقة</value>
+  </data>
+  <data name="No hotels found for this city with the selected filters." xml:space="preserve">
+    <value>لم يتم العثور على فنادق لهذه المدينة باستخدام الفلاتر المحددة.</value>
+  </data>
+  <data name="Back to City" xml:space="preserve">
+    <value>العودة إلى المدينة</value>
+  </data>
+  <data name="Shipping Information for" xml:space="preserve">
+    <value>معلومات الشحن لـ</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>تذكرنى</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل خروج</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Latest Updates" xml:space="preserve">
+    <value>آخر التحديثات</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>الإدارة</value>
+  </data>
+  <data name="All Categories" xml:space="preserve">
+    <value>جميع الفئات</value>
+  </data>
+  <data name="Please fix the errors and try again." xml:space="preserve">
+    <value>يرجى تصحيح الأخطاء والمحاولة مرة أخرى.</value>
+  </data>
+  <data name="Cities" xml:space="preserve">
+    <value>المدن</value>
+  </data>
+  <data name="Create new account" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Create account" xml:space="preserve">
+    <value>إنشاء حساب جديد</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Start Planning" xml:space="preserve">
+    <value>ابدأ التخطيط</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>يتقدم</value>
+  </data>
+  <data name="Already have an account? Login" xml:space="preserve">
+    <value>هل لديك حساب بالفعل؟ تسجيل الدخول</value>
+  </data>
+  <data name="Canton Fair" xml:space="preserve">
+    <value>معرض كانتون</value>
+  </data>
+</root>

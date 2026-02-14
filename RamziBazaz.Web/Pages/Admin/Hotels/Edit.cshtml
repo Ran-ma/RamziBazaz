@@ -1,0 +1,152 @@
+﻿@page "{id:guid}"
+@model RamziBazaz.Web.Pages.Admin.Hotels.EditModel
+
+<div class="container py-4" style="max-width:900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Edit Hotel</h2>
+        <a class="btn btn-outline-secondary" href="/Admin/Hotels">Back</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                <select class="form-select" asp-for="Hotel.CityId">
+                    @foreach (var c in Model.Cities)
+                    {
+                        <option value="@c.Id" selected="@(Model.Hotel.CityId == c.Id ? "selected" : null)">
+                            @c.NameEn
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Hotel Name</label>
+                <input class="form-control" asp-for="Hotel.Name" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Area</label>
+                <input class="form-control" asp-for="Hotel.Area" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Price From (CNY)</label>
+                <input class="form-control" type="number" step="0.01" asp-for="Hotel.PriceFrom" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Rating (1-5)</label>
+                <input class="form-control" type="number" asp-for="Hotel.Rating" />
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-check mt-4">
+                    <input class="form-check-input" type="checkbox" asp-for="Hotel.HalalFriendly" />
+                    <label class="form-check-label">Halal-friendly</label>
+                </div>
+            </div>
+
+            @* <div class="col-12">
+                <label class="form-label">Change Image</label>
+                <input type="file" class="form-control" asp-for="ImageFile" />
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Hotel.ImageUrl))
+            {
+                <img src="@Model.Hotel.ImageUrl"
+                     class="img-fluid mt-2"
+                     style="max-height:200px;" />
+            } *@
+
+            <input type="hidden" asp-for="Hotel.ImageUrl" />
+
+            @if (!string.IsNullOrWhiteSpace(Model.Hotel.ImageUrl))
+            {
+                <div class="mt-2">
+                    <img src="@Model.Hotel.ImageUrl" style="max-height:120px" class="rounded border" />
+                </div>
+
+                <div class="form-check mt-2">
+                    <input class="form-check-input" asp-for="RemoveImage" />
+                    <label class="form-check-label" asp-for="RemoveImage">
+                        Remove current image
+                    </label>
+                </div>
+            }
+
+            <div class="mt-3">
+                <label class="form-label">Replace image</label>
+                <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="text-danger">
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+            </div>
+
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Update</button>
+            </div>
+        </div>
+    </form>
+
+    <hr class="my-4" />
+    <h4 class="fw-bold">Gallery Images</h4>
+
+    <form method="post"
+          enctype="multipart/form-data"
+          asp-page-handler="UploadImages"
+          asp-route-id="@RouteData.Values["id"]">
+        <div class="mb-2">
+            <label class="form-label">Upload multiple images</label>
+            <input type="file" class="form-control" asp-for="ImageFiles" multiple />
+            <div class="form-text">You can select multiple files.</div>
+        </div>
+        <button class="btn btn-primary" type="submit">Upload</button>
+    </form>
+
+    @if (Model.Images.Data != null)
+    {
+        <div class="row g-2 mt-3">
+            @foreach (var img in Model.Images.Data)
+            {
+                <div class="col-6 col-md-3">
+                    <div class="card shadow-sm">
+                        <img src="@img.ImageUrl" class="card-img-top" style="height:160px; object-fit:cover;" />
+                        <div class="card-body p-2">
+                            <div class="d-flex gap-2 flex-wrap">
+                                @if (!img.IsCover)
+                                {
+                                    <form method="post"
+                                          asp-page-handler="SetCover"
+                                          asp-route-id="@RouteData.Values["id"]">
+                                        <input type="hidden" name="imageId" value="@img.Id" />
+                                        <button class="btn btn-sm btn-outline-success" type="submit">Set Cover</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success align-self-center">Cover</span>
+                                }
+
+                                <form method="post"
+                                      asp-page-handler="DeleteImage"
+                                      asp-route-id="@RouteData.Values["id"]"
+                                      onsubmit="return confirm('Delete image?');">
+                                    <input type="hidden" name="imageId" value="@img.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>
