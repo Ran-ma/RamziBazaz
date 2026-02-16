@@ -1,5 +1,78 @@
 ﻿@page
 @model RamziBazaz.Web.Pages.Account.RegisterModel
+
+<div class="container py-4" style="max-width:720px;">
+    <h2 class="fw-bold mb-3">Register</h2>
+
+    <form method="post" class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input class="form-control" asp-for="Input.Email" />
+            <span class="text-danger" asp-validation-for="Input.Email"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Password</label>
+            <input class="form-control" asp-for="Input.Password" />
+            <span class="text-danger" asp-validation-for="Input.Password"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input class="form-control" asp-for="Input.FullName" />
+            <span class="text-danger" asp-validation-for="Input.FullName"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Country</label>
+            <select class="form-select" asp-for="Input.CountryCode">
+                <option value="IQ">Iraq</option>
+                <option value="AE">UAE</option>
+                <option value="SA">Saudi Arabia</option>
+                <option value="TR">Turkey</option>
+                <option value="CN">China</option>
+                <option value="GB">UK</option>
+            </select>
+            <span class="text-danger" asp-validation-for="Input.CountryCode"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Phone / WhatsApp (optional)</label>
+            <input class="form-control" asp-for="Input.WhatsApp" />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Business Type (optional)</label>
+            <input class="form-control" asp-for="Input.BusinessType" placeholder="Importer, Retailer, Contractor..." />
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Product Interest (optional)</label>
+            <input class="form-control" asp-for="Input.ProductInterest" placeholder="Shoes, glass, construction materials..." />
+        </div>
+
+        <div class="text-danger">
+            @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@err.ErrorMessage</div>
+            }
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-primary" type="submit">Create Account</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+
+@* @page
+@model RamziBazaz.Web.Pages.Account.RegisterModel
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
 
 @{
@@ -46,3 +119,4 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+ *@

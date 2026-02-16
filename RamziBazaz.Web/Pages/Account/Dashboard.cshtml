@@ -2,7 +2,46 @@
 @model RamziBazaz.Web.Pages.Account.DashboardModel
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
 
+<div class="container py-4" style="max-width:900px;">
+    <h2 class="fw-bold mb-3">Dashboard</h2>
+
+    @if (Model.CurrentUser == null)
+    {
+        <div class="alert alert-warning">You are not logged in.</div>
+        return;
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div><strong>Name:</strong> @Model.CurrentUser.FullName</div>
+            <div><strong>Email:</strong> @Model.CurrentUser.Email</div>
+            <div><strong>Country:</strong> @Model.CurrentUser.CountryCode</div>
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentUser.WhatsApp))
+            {
+                <div><strong>WhatsApp:</strong> @Model.CurrentUser.WhatsApp</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentUser.BusinessType))
+            {
+                <div><strong>Business Type:</strong> @Model.CurrentUser.BusinessType</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentUser.ProductInterest))
+            {
+                <div><strong>Product Interest:</strong> @Model.CurrentUser.ProductInterest</div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@* @page
+@model RamziBazaz.Web.Pages.Account.DashboardModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> Localizer
+
 <div class="container py-4">
     <h2 class="fw-bold">Dashboard</h2>
     <p class="text-muted"> @Localizer["Welcome! You are logged in."]</p>
 </div>
+ *@

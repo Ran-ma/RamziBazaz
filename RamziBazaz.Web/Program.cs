@@ -11,16 +11,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<WebIdentityDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
-{
-    // basic rules (you can tighten later)
-    options.Password.RequiredLength = 6;
-    options.Password.RequireDigit = false;
-    options.Password.RequireUppercase = false;
-    options.Password.RequireNonAlphanumeric = false;
-})
-.AddEntityFrameworkStores<WebIdentityDbContext>()
-.AddDefaultTokenProviders();
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<WebIdentityDbContext>()
+    .AddDefaultTokenProviders();
+
+//builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+//{
+//    // basic rules (you can tighten later)
+//    options.Password.RequiredLength = 6;
+//    options.Password.RequireDigit = false;
+//    options.Password.RequireUppercase = false;
+//    options.Password.RequireNonAlphanumeric = false;
+//})
+//.AddEntityFrameworkStores<WebIdentityDbContext>()
+//.AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -69,7 +73,7 @@ localizationOptions.RequestCultureProviders.Insert(1, new CookieRequestCulturePr
 
 using (var scope = app.Services.CreateScope())
 {
-    await IdentitySeed.SeedAsync(scope.ServiceProvider);
+    //await IdentitySeed.SeedAsync(scope.ServiceProvider);
 }
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
