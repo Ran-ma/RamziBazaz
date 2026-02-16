@@ -1,0 +1,24 @@
+﻿@page
+@model RamziBazaz.Web.Pages.Account.SavedItemsModel
+
+<div class="container py-4" style="max-width:900px;">
+    <h2 class="fw-bold mb-3">Saved Items</h2>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="text-muted">No saved items yet.</div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var s in Model.Items)
+            {
+                <div class="list-group-item">
+                    <div class="fw-bold">@s.ItemType</div>
+                    <div class="text-muted small">@s.ItemId</div>
+                    <div class="text-muted small">Saved: @s.SavedAtUtc.ToLocalTime()</div>
+                </div>
+            }
+        </div>
+    }
+</div>

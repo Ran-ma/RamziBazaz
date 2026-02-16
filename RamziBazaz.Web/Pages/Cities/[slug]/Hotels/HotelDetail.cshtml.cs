@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using RamziBazaz.Core.DTOs;
 using RamziBazaz.Core.Enums;
+using RamziBazaz.Web.Data;
 using RamziBazaz.Web.Services;
 
 namespace RamziBazaz.Web.Pages.Cities.CityDetails.Hotels;
@@ -13,19 +14,22 @@ public class HotelDetailsModel : PageModel
     private readonly ReviewApiService _reviews;
     private readonly UserApiService _users;
     private readonly EntityImageApiService _images;
+    private readonly SavedItemsService _saved;
 
     public HotelDetailsModel(
         HotelApiService hotels,
         CityApiService cities,
         ReviewApiService reviews,
         UserApiService users,
-        EntityImageApiService images)
+        EntityImageApiService images,
+        SavedItemsService saved)
     {
         _hotels = hotels;
         _cities = cities;
         _reviews = reviews;
         _users = users;
         _images = images;
+        _saved = saved;
     }
 
     public CityDto? City { get; private set; }
@@ -34,7 +38,7 @@ public class HotelDetailsModel : PageModel
     //public List<EntityImageDto> Images { get; private set; } = [];
     public ApiResponse<IReadOnlyList<EntityImageDto>> Images { get; set; } =  new ApiResponse<IReadOnlyList<EntityImageDto>>();
     public List<ReviewDto> Reviews { get; private set; } = [];
-    public List<UserDto> Users { get; private set; } = [];
+    public List<ApplicationUser> Users { get; private set; } = [];
 
     // ✅ Form inputs
     [BindProperty]
@@ -46,6 +50,7 @@ public class HotelDetailsModel : PageModel
     [BindProperty]
     public string? Comment { get; set; }
 
+    public bool IsSaved { get; set; }
     // -------------------------
     // GET: Show hotel + reviews
     // -------------------------
@@ -57,13 +62,20 @@ public class HotelDetailsModel : PageModel
         Hotel = await _hotels.GetByIdAsync(id);
         if (Hotel == null) return NotFound();
 
+        // load Hotel...
+        var userId = await _saved.GetUserIdAsync(User);
+        if (!string.IsNullOrEmpty(userId))
+            IsSaved = await _saved.IsSavedAsync(userId, "Hotel", Hotel.Id);
+
         // Safety: ensure hotel belongs to the city
         if (Hotel.CityId != City.Id) return NotFound();
 
         Images = await _images.GetAsync(ReviewEntityType.Hotel, id);
 
         Reviews = await _reviews.GetByEntityAsync(ReviewEntityType.Hotel, id);
-        Users = await _users.GetAllAsync();
+        //Users = await _users.GetAllAsync();
+
+      
 
         return Page();
     }
@@ -92,7 +104,7 @@ public class HotelDetailsModel : PageModel
         {
             Images = await _images.GetAsync(ReviewEntityType.Hotel, id);
             Reviews = await _reviews.GetByEntityAsync(ReviewEntityType.Hotel, id);
-            Users = await _users.GetAllAsync();
+            //Users = await _users.GetAllAsync();
             return Page();
         }
 
@@ -109,5 +121,19 @@ public class HotelDetailsModel : PageModel
 
         // PRG pattern (prevents duplicate post on refresh)
         return RedirectToPage(new { slug, id });
+    }
+
+    public async Task<IActionResult> OnPostToggleSaveAsync(Guid id)
+    {
+        var userId = await _saved.GetUserIdAsync(User);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToPage("/Account/Login", new { returnUrl = Request.Path + Request.QueryString });
+
+        var saved = await _saved.IsSavedAsync(userId, "Hotel", id);
+
+        if (saved) await _saved.UnsaveAsync(userId, "Hotel", id);
+        else await _saved.SaveAsync(userId, "Hotel", id);
+
+        return Redirect(Request.Path + Request.QueryString);
     }
 }

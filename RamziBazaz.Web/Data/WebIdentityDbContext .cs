@@ -8,6 +8,7 @@ public class WebIdentityDbContext : IdentityDbContext<ApplicationUser>
 {
     public WebIdentityDbContext(DbContextOptions<WebIdentityDbContext> options)
         : base(options) { }
+    public DbSet<UserSavedItem> UserSavedItems => Set<UserSavedItem>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

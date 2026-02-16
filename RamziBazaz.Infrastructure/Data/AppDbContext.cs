@@ -20,6 +20,7 @@ namespace RamziBazaz.Infrastructure.Data
         public DbSet<CustomsDutyRule> CustomsDutyRules => Set<CustomsDutyRule>();
         public DbSet<TradeDictionaryCategory> TradeDictionaryCategories => Set<TradeDictionaryCategory>();
         public DbSet<TradeDictionaryTerm> TradeDictionaryTerms => Set<TradeDictionaryTerm>();
+        public DbSet<UserSavedItem> UserSavedItems => Set<UserSavedItem>();
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -46,6 +47,11 @@ namespace RamziBazaz.Infrastructure.Data
 
             modelBuilder.Entity<TradeDictionaryTerm>()
                 .HasIndex(x => x.TermZh);
+
+            modelBuilder.Entity<UserSavedItem>()
+    .HasIndex(x => new { x.UserId, x.ItemType, x.ItemId })
+    .IsUnique();
+
         }
 
     }

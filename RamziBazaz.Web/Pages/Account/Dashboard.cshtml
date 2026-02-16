@@ -10,6 +10,9 @@
         <div class="alert alert-warning">You are not logged in.</div>
         return;
     }
+    <a class="btn btn-outline-primary" href="/Account/SavedItems">
+        Saved Items
+    </a>
 
     <div class="card shadow-sm">
         <div class="card-body">
@@ -28,6 +31,10 @@
             {
                 <div><strong>Product Interest:</strong> @Model.CurrentUser.ProductInterest</div>
             }
+            <a class="btn btn-outline-primary" href="/Account/SavedItems">
+                Saved Items
+            </a>
+
         </div>
     </div>
 </div>
